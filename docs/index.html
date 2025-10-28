@@ -1,0 +1,625 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="utf-8">
+  <meta name="description"
+        content="VOLD: Reasoning Transfer from LLMs to Vision-Language Models via On-Policy Distillation">
+  <meta name="keywords" content="VOLD, LLM, VLM, Reasoning Transfer, On-Policy Distillation">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VOLD: Reasoning Transfer from LLMs to Vision-Language Models via On-Policy Distillation</title>
+
+  <!-- Global site tag (gtag.js) - Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PYVRSFMDRL"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+
+    function gtag() {
+      dataLayer.push(arguments);
+    }
+
+    gtag('js', new Date());
+
+    gtag('config', 'G-PYVRSFMDRL');
+  </script>
+   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/prismjs/themes/prism.css">
+  <link href="https://fonts.googleapis.com/css?family=Google+Sans|Noto+Sans|Castoro"
+        rel="stylesheet">
+
+  <link rel="stylesheet" href="./static/css/bulma.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-carousel.min.css">
+  <link rel="stylesheet" href="./static/css/bulma-slider.min.css">
+  <link rel="stylesheet" href="./static/css/fontawesome.all.min.css">
+  <link rel="stylesheet"
+        href="https://cdn.jsdelivr.net/gh/jpswalsh/academicons@1/css/academicons.min.css">
+  <link rel="stylesheet" href="./static/css/index.css">
+  <link rel="icon" href="static/images/logo_vold.png" style="border-radius: 100%;"> <!-- Placeholder for a VOLD specific logo -->
+
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.5.1/jquery.min.js"></script>
+  <script defer src="./static/js/fontawesome.all.min.js"></script>
+  <script src="./static/js/bulma-carousel.min.js"></script>
+  <script src="./static/js/bulma-slider.min.js"></script>
+  <script src="./static/js/index.js"></script>
+</head>
+<body>
+
+<nav class="navbar" role="navigation" aria-label="main navigation">
+  <div class="navbar-brand">
+    <a role="button" class="navbar-burger" aria-label="menu" aria-expanded="false">
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+      <span aria-hidden="true"></span>
+    </a>
+  </div>
+  <div class="navbar-menu">
+    <div class="navbar-start" style="flex-grow: 1; justify-content: center;">
+      <a class="navbar-item" href="https://walidbousselham.com/">
+      <span class="icon">
+          <i class="fas fa-home"></i>
+      </span>
+      </a>
+
+      <div class="navbar-item has-dropdown is-hoverable">
+        <a class="navbar-link">
+          More Research
+        </a>
+        <div class="navbar-dropdown">
+          <a class="navbar-item" href="https://walidbousselham.com/LeGrad">
+            LeGrad
+          </a>
+          <a class="navbar-item" href="https://walidbousselham.com/MaskInversion">
+            MaskInversion
+          </a>
+          <a class="navbar-item" href="https://github.com/WalBouss/GEM">
+            GEM
+          </a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</nav>
+
+
+<section class="hero">
+  <div class="hero-body">
+    <div class="container is-max-desktop">
+      <div class="columns is-centered">
+        <div class="column has-text-centered">
+          <!-- Placeholder for a VOLD specific logo -->
+          <img src="static/images/logo_vold.png" style="width:20%;max-width:20%;object-fit: cover; border-radius:70%;"/>
+          <h1 class="title is-1 publication-title">VOLD: Reasoning Transfer from LLMs to Vision-Language Models via On-Policy Distillation</h1>
+          <div class="is-size-5 publication-authors">
+            <span class="author-block">
+              <a href="https://walidbousselham.com/">Walid Bousselham</a><sup>1,2</sup>,</span>
+            <span class="author-block">
+              <a href="https://hildekuehne.github.io/">Hilde Kuehne</a><sup>1,2,3</sup>,</span>
+            <span class="author-block">
+              <a href="https://scholar.google.com/citations?user=IvqCXP4AAAAJ&hl=en">Cordelia Schmid</a><sup>4</sup>
+            </span>
+          </div>
+
+          <div class="is-size-5 publication-authors">
+            <span class="author-block"><sup>1</sup>Tuebingen AI Center</span>
+            <span class="author-block"><sup>2</sup>University of Tuebingen</span>
+            <span class="author-block"><sup>3</sup>MIT-IBM Watson AI Lab</span>
+            <span class="author-block"><sup>4</sup>Inria, École Normale Supérieure, CNRS, PSL Research University</span>
+          </div>
+
+          <div class="column has-text-centered">
+            <div class="publication-links">
+              <!-- PDF Link. -->
+              <span class="link-block">
+                <a href="https://arxiv.org/pdf/2510.23497.pdf"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="fas fa-file-pdf"></i>
+                  </span>
+                  <span>Paper</span>
+                </a>
+              </span>
+              <span class="link-block">
+                <a href="https://arxiv.org/abs/2510.23497"
+                   class="external-link button is-normal is-rounded is-dark">
+                  <span class="icon">
+                      <i class="ai ai-arxiv"></i>
+                  </span>
+                  <span>arXiv</span>
+                </a>
+              </span>
+
+              <!-- Code Link. -->
+              <!-- <span class="link-block"> -->
+                <!-- <a href="https://github.com/WalBouss/VOLD" -->
+                   <!-- class="external-link button is-normal is-rounded is-dark"> -->
+                  <!-- <span class="icon"> -->
+                      <!-- <i class="fab fa-github"></i> -->
+                  <!-- </span> -->
+                  <!-- <span>Code</span> -->
+                  <!-- </a> -->
+              <!-- </span> -->
+
+              <!-- HF Demo Link (if applicable). -->
+              <!-- <span class="link-block"> -->
+                <!-- <a href="https://huggingface.co/spaces/WalidBouss/VOLD"
+                    class="external-link button is-normal is-rounded is-dark"> -->
+                  <!-- <span class="icon"> -->
+                    <!-- <img src="static/images/hf-logo.svg"> -->
+                  <!-- </span> -->
+                  <!-- <span>Demo</span> -->
+                  <!-- </a> -->
+              <!-- </span>  -->
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="hero teaser">
+  <div class="container is-max-desktop">
+    <div class="hero-body">
+      <!-- Teaser figure from the paper, Figure 1 (Visual Reasoning Examples) or Figure 2 (Pipeline) -->
+      <img src="static/images/teaser_figure_VOLD.jpg" />
+      <h2 class="subtitle has-text-centered">
+         VOLD enables vision-language models to perform complex reasoning by transferring capabilities from text-only LLMs without requiring scarce image-text reasoning data.
+        </h2>
+    </div>
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop">
+    <!-- Abstract. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Abstract</h2>
+        <div class="content has-text-justified">
+          <p>
+            Training vision-language models (VLMs) for complex reasoning remains a chal-
+            lenging task, i.a. due to the scarcity of high-quality image-text reasoning data.
+            Conversely, text-based reasoning resources are abundant and scalable, but it is
+            still an open question how to leveraging them for VLM reasoning. To address this
+            problem, we propose VOLD, a framework to transfer reasoning capabilities from
+            text-only teacher models to VLM student models.
+          </p>
+          <p>
+            To this end, VOLD combines reinforcement learning via Group Relative Policy Optimization (GRPO) with on-
+            policy distillation, which allows the student reasoning traces to be guided by the
+            teacher model, resulting in a significant gain over using GRPO alone. We further
+            show that a cold-start alignment is essential for an effective transfer during the on-
+            line training phase in this scenario and that without sufficient distributional align-
+            ment between teacher and student, on-policy distillation fails to provide meaning-
+            ful guidance.
+          </p>
+            <p>
+            We evaluate VOLD across diverse benchmarks including MMMU-
+            Pro, MathVision, MathVista, and LogicVista, showing that VOLD outperforms
+            the baseline model significantly and improves over the state of the art by a mar-
+            gin. Our ablation shows the importance of a cold-start alignment via SFT for
+            on-policy distillation with a text-only teacher.
+          </p>
+        </div>
+      </div>
+    </div>
+    <!--/ Abstract. -->
+
+    <!-- Paper Method. -->
+    <div class="columns is-centered has-text-centered">
+      <div class="column is-four-fifths">
+        <h2 class="title is-3">Method: VOLD Framework</h2>
+        <h2 class="content has-text-justified">
+            <p>
+                VOLD features a two-stage post-training pipeline designed to transfer reasoning capabilities from
+                text-only teacher LLMs to student VLMs without requiring vision-based reasoning data. The
+                pipeline consists of two sequential stages: Stage 1 performs supervised fine-tuning (SFT) to align
+                the student's output distribution with the teacher's reasoning patterns, while Stage 2 applies a uni-
+                fied objective combining reinforcement learning and on-policy knowledge distillation to enhance
+                reasoning capabilities.
+            </p>
+            <p>
+                <b>Stage 1: SFT for Policy Alignment.</b> The goal of Stage 1 is to reduce the initial policy diver-
+                gence between the student VLM and teacher LLM, creating a foundation that enables the student to
+                effectively follow the teacher's reasoning process during the on-policy phase. This initial alignment is crucial
+                to ensure that the student model's output distribution sufficiently overlaps with the teacher's, allowing for
+                meaningful guidance during subsequent training.
+            </p>
+            <p>
+                <b>Stage 2: Unified RL and On-Policy Distillation.</b> Building on the aligned model from Stage 1,
+                our core contribution is a unified objective that seamlessly combines reinforcement learning with teacher
+                distillation. This combined signal enhances reasoning without requiring any vision-based reasoning data.
+                The teacher provides token-level guidance on the student's own rollout prefixes, while the GRPO component
+                drives the student towards high-reward solutions through trajectory-level binary rewards on verifiable text-only
+                reasoning tasks. We also introduce Reward-Guided KL Masking to selectively apply distillation only to incorrect
+                responses, allowing the model to freely explore novel correct paths without teacher interference.
+            </p>
+        </h2>
+        <div class="method-figure">
+          <!-- Figure 2: VOLD training pipeline -->
+          <img src="static/images/teaser_qualitative_vold.jpg" />
+        </div>
+      </div>
+    </div>
+    <!--/ Paper Method. -->
+  </div>
+</section>
+
+
+<section class="section">
+  <div class="container is-max-desktop is-centered ">
+        <div class="content has-text-justified ">
+
+  <h2 class="title is-3 is-centered has-text-centered ">Results</h2>
+        <!-- Table 1: Results on multimodal reasoning benchmarks. -->
+        <h3 class="title is-4">SOTA Performance on Multimodal Reasoning Benchmarks</h3>
+          <p>
+            VOLD achieves state-of-the-art performance despite training exclusively on text data, outperforming baselines that use images during fine-tuning.
+          </p>
+        </div>
+        <div class="columns is-vcentered interpolation-panel">
+          <div class="column is-full-width">
+            <!-- Table 1 from the paper -->
+            <div style="overflow-x: auto;">
+              <table style="margin: 0 auto; border-collapse: collapse; width: 100%; max-width: 1200px; font-size: 0.9em;">
+                <thead>
+                  <tr style="border-bottom: 2px solid #333;">
+                    <th style="padding: 8px; text-align: left;">Model</th>
+                    <th style="padding: 8px; text-align: center;">Images<br/>in FT</th>
+                    <th colspan="2" style="padding: 8px; text-align: center; border-bottom: 1px solid #666;"><em>Multimodal General Tasks</em></th>
+                    <th colspan="5" style="padding: 8px; text-align: center; border-bottom: 1px solid #666;"><em>Multimodal Math</em></th>
+                    <th style="padding: 8px; text-align: center; border-bottom: 1px solid #666;"><em>Visual IQ-Test</em></th>
+                  </tr>
+                  <tr style="border-bottom: 2px solid #333;">
+                    <th></th>
+                    <th></th>
+                    <th style="padding: 8px; text-align: center;">MMMU-Pro<br/>(Vision)</th>
+                    <th style="padding: 8px; text-align: center;">MMStar</th>
+                    <th style="padding: 8px; text-align: center;">Math<br/>Vision</th>
+                    <th style="padding: 8px; text-align: center;">MathVista</th>
+                    <th style="padding: 8px; text-align: center;">MathVerse</th>
+                    <th style="padding: 8px; text-align: center;">DynaMath<br/><em>(Avg)</em></th>
+                    <th style="padding: 8px; text-align: center;">WeMath</th>
+                    <th style="padding: 8px; text-align: center;">LogicVista</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td style="padding: 8px;">Qwen2.5-VL-3B</td>
+                    <td style="padding: 8px; text-align: center;">-</td>
+                    <td style="padding: 8px; text-align: center;">27.1</td>
+                    <td style="padding: 8px; text-align: center;">55.9</td>
+                    <td style="padding: 8px; text-align: center;">21.9</td>
+                    <td style="padding: 8px; text-align: center;">61.2</td>
+                    <td style="padding: 8px; text-align: center;">31.2</td>
+                    <td style="padding: 8px; text-align: center;">42.7</td>
+                    <td style="padding: 8px; text-align: center;">22.9</td>
+                    <td style="padding: 8px; text-align: center;">40.3</td>
+                  </tr>
+                  <tr style="background-color: #f9f9f9;">
+                    <td style="padding: 8px;">XReasoner-3B <em>(repl.)</em></td>
+                    <td style="padding: 8px; text-align: center; color: #008080;">✗</td>
+                    <td style="padding: 8px; text-align: center;">31.0</td>
+                    <td style="padding: 8px; text-align: center;">55.2</td>
+                    <td style="padding: 8px; text-align: center;">24.4</td>
+                    <td style="padding: 8px; text-align: center;">61.1</td>
+                    <td style="padding: 8px; text-align: center;">35.7</td>
+                    <td style="padding: 8px; text-align: center;">47.2</td>
+                    <td style="padding: 8px; text-align: center;">30.6</td>
+                    <td style="padding: 8px; text-align: center;">41.1</td>
+                  </tr>
+                  <tr>
+                    <td style="padding: 8px;">VLM-R1 3B-Math</td>
+                    <td style="padding: 8px; text-align: center; color: #800080;">✓</td>
+                    <td style="padding: 8px; text-align: center;">28.6</td>
+                    <td style="padding: 8px; text-align: center;"><strong>56.7</strong></td>
+                    <td style="padding: 8px; text-align: center;">21.9</td>
+                    <td style="padding: 8px; text-align: center;"><strong>62.7</strong><sup>‡</sup></td>
+                    <td style="padding: 8px; text-align: center;">32.2<sup>‡</sup></td>
+                    <td style="padding: 8px; text-align: center;">42.7</td>
+                    <td style="padding: 8px; text-align: center;">30.0</td>
+                    <td style="padding: 8px; text-align: center;">40.5</td>
+                  </tr>
+                  <tr style="background-color: #f9f9f9;">
+                    <td style="padding: 8px;">VLAA-Thinker 3B</td>
+                    <td style="padding: 8px; text-align: center; color: #800080;">✓</td>
+                    <td style="padding: 8px; text-align: center;">24.6</td>
+                    <td style="padding: 8px; text-align: center;">55.6</td>
+                    <td style="padding: 8px; text-align: center;">24.4</td>
+                    <td style="padding: 8px; text-align: center;">61.0<sup>‡</sup></td>
+                    <td style="padding: 8px; text-align: center;">36.4</td>
+                    <td style="padding: 8px; text-align: center;">47.5</td>
+                    <td style="padding: 8px; text-align: center;">31.5</td>
+                    <td style="padding: 8px; text-align: center;">38.5</td>
+                  </tr>
+                  <tr style="border-top: 1px solid #999;">
+                    <td style="padding: 8px;"><strong>VOLD (Ours)</strong></td>
+                    <td style="padding: 8px; text-align: center; color: #008080;">✗</td>
+                    <td style="padding: 8px; text-align: center;"><strong>32.0</strong></td>
+                    <td style="padding: 8px; text-align: center;">55.2</td>
+                    <td style="padding: 8px; text-align: center;"><strong>28.0</strong></td>
+                    <td style="padding: 8px; text-align: center;">61.9</td>
+                    <td style="padding: 8px; text-align: center;"><strong>37.9</strong></td>
+                    <td style="padding: 8px; text-align: center;"><strong>50.7</strong></td>
+                    <td style="padding: 8px; text-align: center;"><strong>31.81</strong></td>
+                    <td style="padding: 8px; text-align: center;"><strong>45.0</strong></td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+            <p class="is-bold has-text-centered" style="margin-top: 15px;">
+              <strong>Table 1:</strong> VOLD achieves state-of-the-art performance despite training exclusively on text data, outperforming baselines that use images during fine-tuning. Baselines marked with <sup>‡</sup> were trained on portions of the evaluation set.
+            </p>
+          </div>
+        </div>
+        <br/>
+        <!--/ Table 1. -->
+
+        <!-- Figure 3: Learning dynamics. -->
+        <div>
+        <h3 class="title is-4">Learning Dynamics</h3>
+          <p>
+            VOLD consistently outperforms vanilla GRPO on both validation accuracy (Geo3K dataset) and training reward (orz-57k dataset), demonstrating successful text-to-vision knowledge transfer and the benefits of on-policy distillation.
+          </p>
+          <!-- Figure 3 from the paper -->
+          <div class="columns is-vcentered" style="margin-top: 20px;">
+            <div class="column is-half has-text-centered">
+              <img src="static/images/grpo_vs_vold-validation.jpg"
+                   style="width: 100%; max-width: 500px;"
+                   alt="Validation accuracy on Geo3K dataset"/>
+              <p style="margin-top: 10px;"><strong>Validation Accuracy (Geo3K)</strong></p>
+            </div>
+            <div class="column is-half has-text-centered">
+              <img src="static/images/grpo_vs_vold-training.jpg"
+                   style="width: 100%; max-width: 500px;"
+                   alt="Training reward on orz-57k dataset"/>
+              <p style="margin-top: 10px;"><strong>Training Reward (orz-57k)</strong></p>
+            </div>
+          </div>
+          <p class="is-bold has-text-centered" style="margin-top: 10px;">Figure 3: Accuracy on Geo3K (left) and Reward on orz-57k (right) over training steps.</p>
+        </div>
+        <!--/ Figure 3. -->
+
+        <!-- Table 2: Policy Alignment Ablation. -->
+        <div>
+        <h3 class="title is-4">Policy Alignment Ablation</h3>
+          <p>
+            This ablation demonstrates the critical role of aligning the student with the teacher's output distribution. We compare our full method, which uses teacher-generated SFT data for alignment, against variants trained on the original MoT dataset, creating a policy mismatch. The results show that without proper alignment, on-policy distillation provides no additional benefit.
+          </p>
+          <!-- Table 2 from the paper -->
+          <div style="overflow-x: auto; margin-top: 20px;">
+            <table style="margin: 0 auto; border-collapse: collapse; width: 100%; max-width: 1200px; font-size: 0.9em;">
+              <thead>
+                <tr style="border-bottom: 2px solid #333;">
+                  <th colspan="3" style="padding: 8px; text-align: center; border-bottom: 1px solid #666;">Components</th>
+                  <th colspan="8" style="padding: 8px; text-align: center; border-bottom: 1px solid #666;">Dataset Performance</th>
+                </tr>
+                <tr style="border-bottom: 2px solid #333;">
+                  <th style="padding: 8px; text-align: center;">SFT<br/>MoT</th>
+                  <th style="padding: 8px; text-align: center;">RL</th>
+                  <th style="padding: 8px; text-align: center;">On-Policy<br/>Dist.</th>
+                  <th style="padding: 8px; text-align: center;">MMMU-Pro</th>
+                  <th style="padding: 8px; text-align: center;">MMStar</th>
+                  <th style="padding: 8px; text-align: center;">Mathvision</th>
+                  <th style="padding: 8px; text-align: center;">MathVista</th>
+                  <th style="padding: 8px; text-align: center;">MathVerse</th>
+                  <th style="padding: 8px; text-align: center;">DynaMath<br/><em>(Avg.)</em></th>
+                  <th style="padding: 8px; text-align: center;">WeMath</th>
+                  <th style="padding: 8px; text-align: center;">LogicVista</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center;">27.1</td>
+                  <td style="padding: 8px; text-align: center;">55.9</td>
+                  <td style="padding: 8px; text-align: center;">21.9</td>
+                  <td style="padding: 8px; text-align: center;">61.2</td>
+                  <td style="padding: 8px; text-align: center;">31.2</td>
+                  <td style="padding: 8px; text-align: center;">42.7</td>
+                  <td style="padding: 8px; text-align: center;">22.9</td>
+                  <td style="padding: 8px; text-align: center;">40.3</td>
+                </tr>
+                <tr style="background-color: #f9f9f9;">
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center;">27.3</td>
+                  <td style="padding: 8px; text-align: center;">54.1</td>
+                  <td style="padding: 8px; text-align: center;">22.0</td>
+                  <td style="padding: 8px; text-align: center;">59.1</td>
+                  <td style="padding: 8px; text-align: center;">31.3</td>
+                  <td style="padding: 8px; text-align: center;">42.4</td>
+                  <td style="padding: 8px; text-align: center;">21.4</td>
+                  <td style="padding: 8px; text-align: center;">38.0</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center;">27.5</td>
+                  <td style="padding: 8px; text-align: center;">55.2</td>
+                  <td style="padding: 8px; text-align: center;">23.8</td>
+                  <td style="padding: 8px; text-align: center;">61.2</td>
+                  <td style="padding: 8px; text-align: center;">31.2</td>
+                  <td style="padding: 8px; text-align: center;">46.7</td>
+                  <td style="padding: 8px; text-align: center;">24.6</td>
+                  <td style="padding: 8px; text-align: center;">40.1</td>
+                </tr>
+                <tr style="background-color: #f9f9f9;">
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center;">31.0</td>
+                  <td style="padding: 8px; text-align: center;">55.2</td>
+                  <td style="padding: 8px; text-align: center;">24.4</td>
+                  <td style="padding: 8px; text-align: center;">61.1</td>
+                  <td style="padding: 8px; text-align: center;">35.7</td>
+                  <td style="padding: 8px; text-align: center;">47.2</td>
+                  <td style="padding: 8px; text-align: center;">30.6</td>
+                  <td style="padding: 8px; text-align: center;">41.1</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center;">30.8</td>
+                  <td style="padding: 8px; text-align: center;">55.1</td>
+                  <td style="padding: 8px; text-align: center;">24.5</td>
+                  <td style="padding: 8px; text-align: center;">61.0</td>
+                  <td style="padding: 8px; text-align: center;">35.9</td>
+                  <td style="padding: 8px; text-align: center;">47.4</td>
+                  <td style="padding: 8px; text-align: center;">30.6</td>
+                  <td style="padding: 8px; text-align: center;">41.2</td>
+                </tr>
+                <tr style="border-top: 2px solid #333;">
+                  <td colspan="3" style="padding: 8px; text-align: center;"><strong>VOLD (ours)</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>32.0</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>55.2</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>28.0</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>61.9</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>37.9</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>50.7</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>31.8</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>45.0</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="is-bold has-text-centered" style="margin-top: 15px;">
+            <strong>Table 2:</strong> Without proper policy alignment, on-policy distillation yields no benefit.
+          </p>
+        </div>
+        <!--/ Table 2. -->
+
+        <!-- Table 3: Component Analysis of VOLD. -->
+        <div>
+        <h3 class="title is-4">Component Analysis of VOLD</h3>
+          <p>
+            This table isolates the contribution of each component in our two-stage framework. We show performance after SFT-only, after adding RL (GRPO), and with our full unified objective. While Stage 1 SFT aligns the policy, it temporarily degrades performance due to unfiltered teacher traces. Stage 2, which combines RL with on-policy distillation, provides the largest performance gains, demonstrating that both components are essential for optimal reasoning.
+          </p>
+          <!-- Table 3 from the paper -->
+          <div style="overflow-x: auto; margin-top: 20px;">
+            <table style="margin: 0 auto; border-collapse: collapse; width: 100%; max-width: 1200px; font-size: 0.9em;">
+              <thead>
+                <tr style="border-bottom: 2px solid #333;">
+                  <th colspan="3" style="padding: 8px; text-align: center; border-bottom: 1px solid #666;">Components</th>
+                  <th colspan="8" style="padding: 8px; text-align: center; border-bottom: 1px solid #666;">Dataset Performance</th>
+                </tr>
+                <tr style="border-bottom: 2px solid #333;">
+                  <th style="padding: 8px; text-align: center;">SFT<br/>Teacher-MoT</th>
+                  <th style="padding: 8px; text-align: center;">RL</th>
+                  <th style="padding: 8px; text-align: center;">On-Policy<br/>Dist.</th>
+                  <th style="padding: 8px; text-align: center;">MMMU-Pro</th>
+                  <th style="padding: 8px; text-align: center;">MMStar</th>
+                  <th style="padding: 8px; text-align: center;">Mathvision</th>
+                  <th style="padding: 8px; text-align: center;">MathVista</th>
+                  <th style="padding: 8px; text-align: center;">MathVerse</th>
+                  <th style="padding: 8px; text-align: center;">DynaMath<br/><em>(Avg.)</em></th>
+                  <th style="padding: 8px; text-align: center;">WeMath</th>
+                  <th style="padding: 8px; text-align: center;">LogicVista</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center;">25.8</td>
+                  <td style="padding: 8px; text-align: center;">49.7</td>
+                  <td style="padding: 8px; text-align: center;">18.6</td>
+                  <td style="padding: 8px; text-align: center;">55.1</td>
+                  <td style="padding: 8px; text-align: center;">27.8</td>
+                  <td style="padding: 8px; text-align: center;">42.1</td>
+                  <td style="padding: 8px; text-align: center;">21.4</td>
+                  <td style="padding: 8px; text-align: center;">28.9</td>
+                </tr>
+                <tr style="background-color: #f9f9f9;">
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #800080;">✗</td>
+                  <td style="padding: 8px; text-align: center;">29.7</td>
+                  <td style="padding: 8px; text-align: center;">50.5</td>
+                  <td style="padding: 8px; text-align: center;">24.0</td>
+                  <td style="padding: 8px; text-align: center;">58.4</td>
+                  <td style="padding: 8px; text-align: center;">34.1</td>
+                  <td style="padding: 8px; text-align: center;">47.6</td>
+                  <td style="padding: 8px; text-align: center;">30.4</td>
+                  <td style="padding: 8px; text-align: center;">38.3</td>
+                </tr>
+                <tr>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center; color: #008080;">✓</td>
+                  <td style="padding: 8px; text-align: center;"><strong>32.0</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>55.2</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>28.0</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>61.9</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>38.0</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>50.7</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>31.8</strong></td>
+                  <td style="padding: 8px; text-align: center;"><strong>45.0</strong></td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          <p class="is-bold has-text-centered" style="margin-top: 15px;">
+            <strong>Table 3:</strong> The full VOLD pipeline consistently achieves the best performance.
+          </p>
+        </div>
+        <!--/ Table 3. -->
+
+      </div>
+    </div>
+</section>
+
+
+<section class="section" id="BibTeX">
+  <div class="container is-max-desktop content">
+    <h2 class="title">BibTeX</h2>
+    <pre><code>@article{bousselham2025vold,
+  author    = {Bousselham, Walid and Kuehne, Hilde and Schmid, Cordelia},
+  title     = {VOLD: Reasoning Transfer from LLMs to Vision-Language Models via On-Policy Distillation},
+  journal   = {arXiv preprint arXiv:2510.23497},
+  year      = {2025},
+}</code></pre>
+  </div>
+</section>
+
+
+<footer class="footer">
+  <div class="container">
+    <div class="content has-text-centered">
+      <a class="icon-link"
+         href="https://arxiv.org/pdf/2510.23497.pdf">
+        <i class="fas fa-file-pdf"></i>
+      </a>
+      <a class="icon-link" href="https://github.com/your_VOLD_repo" class="external-link"> <!-- Placeholder for actual GitHub repo link -->
+        <i class="fab fa-github"></i>
+      </a>
+    </div>
+    <div class="columns is-centered">
+      <div class="column is-8">
+        <div class="content">
+          <p>
+            This website is licensed under a <a rel="license"
+                                                href="http://creativecommons.org/licenses/by-sa/4.0/">Creative
+            Commons Attribution-ShareAlike 4.0 International License</a>.
+          </p>
+          <p>
+            This means you are free to borrow the <a
+              href="https://github.com/nerfies/nerfies.github.io">source code</a> of this website,
+            we just ask that you link back to this page in the footer.
+            Please remember to remove the analytics code included in the header of the website which
+            you do not want on your website.
+          </p>
+        </div>
+      </div>
+    </div>
+  </div>
+</footer>
+
+</body>
+</html>
